@@ -1,0 +1,25 @@
+Name,Age,Income,FamilyMembers,EmploymentStatus,EducationLevel,DisabilityStatus,Eligibility
+Ravi,22,120000,5,Unemployed,Undergraduate,No,Eligible
+Asha,35,500000,3,Employed,Graduate,No,Not Eligible
+John,28,150000,6,Unemployed,Graduate,Yes,Eligible
+Priya,40,700000,4,Employed,Postgraduate,No,Not Eligible
+Priya,40,700000,4,Employed,Postgraduate,No,Not Eligible
+Anil,24,100000,5,Unemployed,Undergraduate,No,Eligible
+Meera,30,450000,3,Employed,Graduate,No,Not Eligible
+Arjun,27,180000,6,Unemployed,Graduate,No,Eligible
+Sneha,33,600000,4,Employed,Postgraduate,No,Not Eligible
+Rahul,21,90000,5,Unemployed,Undergraduate,Yes,Eligible
+Divya,38,550000,3,Employed,Graduate,No,Not Eligible
+Kiran,25,140000,6,Unemployed,Undergraduate,No,Eligible
+Nisha,29,480000,4,Employed,Graduate,No,Not Eligible
+Vijay,23,110000,5,Unemployed,Undergraduate,No,Eligible
+Anu,36,650000,3,Employed,Postgraduate,No,Not Eligible
+Manoj,26,170000,7,Unemployed,Graduate,Yes,Eligible
+Lakshmi,32,520000,4,Employed,Graduate,No,Not Eligible
+Suresh,24,130000,6,Unemployed,Undergraduate,No,Eligible
+Neethu,37,680000,3,Employed,Postgraduate,No,Not Eligible
+Akhil,22,95000,5,Unemployed,Undergraduate,Yes,Eligible
+Reshma,34,580000,4,Employed,Graduate,No,Not Eligible
+Karthik,29,160000,6,Unemployed,Graduate,No,Eligible
+Anjali,31,470000,3,Employed,Graduate,No,Not Eligible
+Sanjay,27,190000,5,Unemployed,Graduate,No,Eligible

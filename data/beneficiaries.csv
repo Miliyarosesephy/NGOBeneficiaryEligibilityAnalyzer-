@@ -1,0 +1,6 @@
+name,age,family_income,family_members,employment_status,education_level,disability_status,eligibility_status
+Ravi Kumar,22,120000,5,Unemployed,Undergraduate,No,Eligible
+Anita Sharma,30,80000,3,Employed,Graduate,No,Eligible
+Suresh Patel,45,50000,6,Unemployed,High School,Yes,Not Eligible
+Deepa Singh,19,30000,4,Student,Undergraduate,No,Eligible
+Vikram Joshi,55,150000,2,Retired,Graduate,Yes,Not Eligible

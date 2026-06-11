@@ -1,0 +1,4 @@
+id,name,age,family_income,family_members,employment_status,education_level,disability_status,eligibility_status
+1,Ravi Kumar,22,120000,5,Unemployed,Undergraduate,No,Eligible
+2,Anita Sharma,30,80000,3,Employed,Graduate,No,Not Eligible
+3,Sunil Gupta,45,50000,4,Retired,High School,Yes,Eligible

@@ -1,0 +1,33 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: ./beneficiary_analyzer
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    volumes:
+      - backend-data:/app/data
+      - backend-models:/app/models
+    environment:
+      - SECRET_KEY=supersecretkey
+      - ACCESS_TOKEN_EXPIRE_HOURS=24
+    restart: always
+
+  frontend:
+    build:
+      context: ./beneficiary_analyzer
+      dockerfile: Dockerfile
+    command: ["streamlit", "run", "streamlit_app.py", "--server.port=8501", "--server.address=0.0.0.0"]
+    ports:
+      - "8501:8501"
+    depends_on:
+      - backend
+    environment:
+      - API_URL=http://backend:8000
+    restart: always
+
+volumes:
+  backend-data:
+  backend-models:

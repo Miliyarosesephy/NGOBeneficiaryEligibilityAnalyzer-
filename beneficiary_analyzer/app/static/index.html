@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NGO Beneficiary Analyzer</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <!-- Navigation Header (hidden when logged out) -->
+  <header id="app-header" style="display: none;">
+    <div class="nav-container">
+      <div class="logo-area">
+        <img src="logo.png" alt="Logo" class="nav-logo" onerror="this.style.display='none'" />
+        <span class="logo-text">NGO Beneficiary Analyzer</span>
+      </div>
+      <nav class="nav-links">
+        <button class="nav-tab active" data-tab="dashboard">Dashboard Overview</button>
+        <button class="nav-tab" data-tab="training">Model Training</button>
+        <button class="nav-tab" data-tab="prediction">Eligibility Predictor</button>
+      </nav>
+      <div class="user-control">
+        <span id="user-display">admin</span>
+        <button id="logout-btn" class="btn-logout">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Login Section -->
+  <section id="login-section" class="glass-container">
+    <div class="login-header">
+      <img src="logo.png" alt="Logo" class="login-logo" onerror="this.style.display='none'" />
+      <h2>Secure Portal Login</h2>
+      <p>NGO Beneficiary Analyzer Platform</p>
+    </div>
+    <form id="login-form">
+      <div class="input-group">
+        <label for="username">Username</label>
+        <input type="text" id="username" placeholder="e.g. admin" required />
+      </div>
+      <div class="input-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" placeholder="••••••••" required />
+      </div>
+      <button type="submit" class="btn-primary">Sign In</button>
+    </form>
+    <div id="login-error" class="error-msg"></div>
+  </section>
+
+  <!-- Main Workspaces (hidden when logged out) -->
+  <main id="app-main" style="display: none;">
+    
+    <!-- Tab: Dashboard -->
+    <div id="tab-dashboard" class="tab-content active">
+      <div class="section-title">
+        <h2>Dashboard Overview</h2>
+        <button id="load-data" class="btn-primary">🔄 Refresh Data</button>
+      </div>
+      
+      <!-- Metrics Row -->
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <div class="metric-val" id="metric-total">-</div>
+          <div class="metric-lbl">Total Records</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val" id="metric-eligible" style="color: #00e676;">-</div>
+          <div class="metric-lbl">Eligible</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val" id="metric-not-eligible" style="color: #ff5252;">-</div>
+          <div class="metric-lbl">Not Eligible</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val" id="metric-unknown" style="color: #ffd700;">-</div>
+          <div class="metric-lbl">Pending Analysis</div>
+        </div>
+      </div>
+
+      <div class="chart-grid">
+        <div class="chart-card">
+          <h3>Family Income Distribution ($)</h3>
+          <canvas id="incomeChart"></canvas>
+        </div>
+        <div class="chart-card">
+          <h3>Active Database Table</h3>
+          <div class="table-container">
+            <table id="beneficiary-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Name</th>
+                  <th>Age</th>
+                  <th>Income ($)</th>
+                  <th>Members</th>
+                  <th>Employment</th>
+                  <th>Education</th>
+                  <th>Disability</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <!-- Populated dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab: Training -->
+    <div id="tab-training" class="tab-content">
+      <div class="section-title">
+        <h2>Model Training Panel</h2>
+      </div>
+      <div class="card glass-container">
+        <p class="description">Select a machine learning algorithm to train on the active beneficiary database. The engine saves the model for inference.</p>
+        <div class="form-row">
+          <label for="model-type">Classifier Type:</label>
+          <select id="model-type">
+            <option value="decision_tree">Decision Tree Classifier</option>
+            <option value="random_forest">Random Forest Classifier</option>
+          </select>
+        </div>
+        <button id="train-btn" class="btn-primary">🚀 Train Selected Model</button>
+        <h3 style="margin-top: 2rem;">Training Metrics Console</h3>
+        <pre id="train-result">Console output will appear here after training...</pre>
+      </div>
+    </div>
+
+    <!-- Tab: Prediction -->
+    <div id="tab-prediction" class="tab-content">
+      <div class="section-title">
+        <h2>Eligibility Predictor Form</h2>
+      </div>
+      <div class="card glass-container">
+        <p class="description">Evaluate candidate metrics to verify program enrollment eligibility using the trained machine learning pipeline.</p>
+        <form id="predict-form">
+          <div class="input-grid">
+            <div class="input-group">
+              <label>Candidate Name</label>
+              <input type="text" name="name" placeholder="e.g. Jane Doe" required />
+            </div>
+            <div class="input-group">
+              <label>Age</label>
+              <input type="number" name="age" min="0" max="120" value="30" required />
+            </div>
+            <div class="input-group">
+              <label>Family Income ($)</label>
+              <input type="number" name="family_income" min="0" value="50000" required />
+            </div>
+            <div class="input-group">
+              <label>Family Members</label>
+              <input type="number" name="family_members" min="1" max="25" value="3" required />
+            </div>
+            <div class="input-group">
+              <label>Employment Status</label>
+              <select name="employment_status" required>
+                <option value="Employed">Employed</option>
+                <option value="Unemployed">Unemployed</option>
+                <option value="Retired">Retired</option>
+                <option value="Student">Student</option>
+              </select>
+            </div>
+            <div class="input-group">
+              <label>Education Level</label>
+              <select name="education_level" required>
+                <option value="High School">High School</option>
+                <option value="Undergraduate">Undergraduate</option>
+                <option value="Graduate">Graduate</option>
+                <option value="Postgraduate">Postgraduate</option>
+              </select>
+            </div>
+            <div class="input-group">
+              <label>Disability Status</label>
+              <select name="disability_status" required>
+                <option value="No">No</option>
+                <option value="Yes">Yes</option>
+              </select>
+            </div>
+          </div>
+          <button type="submit" class="btn-primary" style="margin-top: 1.5rem; width: 100%;">🔮 Predict Eligibility Status</button>
+        </form>
+
+        <div id="prediction-outcome-wrapper" style="margin-top: 2rem; display: none;">
+          <h3>Prediction Result</h3>
+          <div id="predict-result-card">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
